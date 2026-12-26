@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d3fae">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Study planner</h1>
+    <p id="summary"></p>
+    <div id="week" role="group" aria-label="Show tasks due on one day"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p id="problem" role="alert" hidden></p>
+
+  <section id="view-tasks">
+    <div id="filters">
+      <input id="search" type="search" placeholder="Search tasks" aria-label="Search tasks">
+      <select id="subject-filter" aria-label="Filter by subject"></select>
+      <label class="check"><input id="show-done" type="checkbox"> Show finished</label>
+    </div>
+    <div id="task-list"></div>
+  </section>
+
+  <section id="view-subjects" hidden>
+    <div class="row"><h2>Subjects</h2><button id="add-subject" class="primary">Add subject</button></div>
+    <div id="subject-list"></div>
+  </section>
+
+  <section id="view-backup" hidden>
+    <h2>Backup</h2>
+    <p>Your data is saved only in this browser. Make a backup to move it to another device or to keep it safe.</p>
+    <h3>Save a backup</h3>
+    <div class="buttons"><button id="download" class="primary">Download file</button><button id="copy">Copy as text</button></div>
+    <h3>Restore a backup</h3>
+    <p>This replaces everything now in the planner.</p>
+    <label for="restore-file">Choose a backup file</label>
+    <input id="restore-file" type="file" accept=".json,application/json">
+    <label for="restore-text">Or paste the backup text</label>
+    <textarea id="restore-text" rows="4"></textarea>
+    <button id="restore">Restore pasted text</button>
+  </section>
+</main>
+
+<nav aria-label="Main">
+  <button data-view="tasks" aria-current="page">Tasks</button>
+  <button data-view="subjects">Subjects</button>
+  <button data-view="backup">Backup</button>
+  <button id="add-task" class="primary">Add task</button>
+</nav>
+
+<dialog id="task-dialog" aria-labelledby="task-heading">
+  <form id="task-form" method="dialog">
+    <h2 id="task-heading">New task</h2>
+    <label for="task-title">Title</label>
+    <input id="task-title" required maxlength="120" autocomplete="off">
+    <div class="pair">
+      <div><label for="task-subject">Subject</label><select id="task-subject"></select></div>
+      <div><label for="task-type">Type</label><select id="task-type"></select></div>
+      <div><label for="task-due">Deadline</label><input id="task-due" type="date"></div>
+      <div><label for="task-priority">Priority</label><select id="task-priority">
+        <option value="1">Low</option><option value="2">Normal</option><option value="3">High</option></select></div>
+    </div>
+    <label for="task-steps">Steps, one per line</label>
+    <textarea id="task-steps" rows="3"></textarea>
+    <label for="task-notes">Notes</label>
+    <textarea id="task-notes" rows="2"></textarea>
+    <div class="buttons"><button class="primary">Save task</button><button type="button" data-close>Cancel</button>
+      <button type="button" id="delete-task" class="danger">Delete</button></div>
+  </form>
+</dialog>
+
+<dialog id="subject-dialog" aria-labelledby="subject-heading">
+  <form id="subject-form" method="dialog">
+    <h2 id="subject-heading">New subject</h2>
+    <label for="subject-name">Name</label>
+    <input id="subject-name" required maxlength="60" autocomplete="off">
+    <fieldset><legend>Colour</legend><div id="colours"></div></fieldset>
+    <p id="subject-warning"></p>
+    <div class="buttons"><button class="primary">Save subject</button><button type="button" data-close>Cancel</button>
+      <button type="button" id="delete-subject" class="danger">Delete</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span id="toast-text"></span><button id="undo">Undo</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
